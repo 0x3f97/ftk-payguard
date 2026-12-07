@@ -1,0 +1,44 @@
+# FTK Agent PayGuard — Example Fail-Closed Policy Configuration
+# Save as policy.toml and customize caps, chains, and allowlists for your agent.
+
+# Maximum USD value permitted in a single payment or transaction (required, > 0)
+max_tx_usd = 25.0
+
+# Rolling 24-hour USD spend ceiling across all authorized payments (required, >= max_tx_usd)
+max_daily_usd = 100.0
+
+# Allowed CAIP-2 chain identifiers (required, non-empty)
+allowed_chains = [
+    "eip155:8453",                                  # Base mainnet
+    "eip155:1",                                     # Ethereum mainnet
+    "eip155:42161",                                 # Arbitrum One
+    "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",      # Solana mainnet-beta
+]
+
+# Optional recipient allowlist (when non-empty, payments to any other recipient are blocked)
+allowed_recipients = []
+
+# Recipient denylist (always takes precedence over allowed_recipients)
+denied_recipients = [
+    "0x0000000000000000000000000000000000000000",
+    "0x000000000000000000000000000000000000dead",
+]
+
+# Optional contract allowlist (when non-empty, contract calls to any other address are blocked)
+allowed_contracts = []
+
+# Contract denylist (always takes precedence over allowed_contracts)
+denied_contracts = []
+
+# Block ERC-20 approve / increaseAllowance / permit / Permit2 / setApprovalForAll unlimited grants
+block_unlimited_approval = true
+
+# Optional remote Pre-Flight Risk Gate (https://api.ftkai.io/v1/payguard/preflight)
+require_preflight_api = false
+preflight_api_url = "https://api.ftkai.io/v1/payguard/preflight"
+preflight_timeout_s = 3.0
+fail_closed_on_api_error = true
+block_on_preflight_warn = false
+
+# Local directory for atomic 24h spend ledger and tamper-evident SHA-256 audit log (0600 perms)
+state_dir = "~/.ftk-payguard"
